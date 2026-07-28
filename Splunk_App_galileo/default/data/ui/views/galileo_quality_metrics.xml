@@ -1,0 +1,60 @@
+<form version="1.1" theme="light">
+  <label>Galileo Quality Metrics</label>
+  <description>Track AI evaluation metrics such as groundedness, context adherence, and latency.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="time">
+      <label>Time Range</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+    <input type="dropdown" token="project">
+      <label>Project</label>
+      <choice value="*">All Projects</choice>
+      <fieldForLabel>galileo_project</fieldForLabel>
+      <fieldForValue>galileo_project</fieldForValue>
+      <search>
+        <query>index=* sourcetype=galileo:metric | stats count BY galileo_project</query>
+        <earliest>-7d</earliest>
+        <latest>now</latest>
+      </search>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Metric Trend</title>
+      <chart>
+        <search>
+          <query>index=* sourcetype=galileo:metric galileo_project=$project$ | timechart avg(metric_value_num) BY metric_name</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+        <option name="charting.chart">line</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Lowest Current Metric Values</title>
+      <table>
+        <search>
+          <query>index=* sourcetype=galileo:metric galileo_project=$project$ | stats latest(metric_value_num) AS value BY metric_name | sort value | head 20</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <title>Metric Collection by Bucket</title>
+      <table>
+        <search>
+          <query>index=* sourcetype=galileo:metric galileo_project=$project$ aggregation=bucketed | stats avg(metric_value_num) AS avg_value BY bucket_time, metric_name | sort - bucket_time</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</form>

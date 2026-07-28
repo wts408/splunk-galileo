@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0",
+  "info": {
+    "title": "Cisco Splunk Add-on for Galileo",
+    "id": "Splunk-TA-galileo",
+    "author": "Cisco Systems, Inc.",
+    "releaseDate": null,
+    "description": "Collect and normalize AI observability telemetry from Cisco Galileo.",
+    "classification": {
+      "intendedAudience": "IT",
+      "categories": ["IT Operations", "Application"],
+      "developmentStatus": "Beta"
+    },
+    "commonInformationModels": {
+      "Application": {
+        "version": "4.0.0",
+        "explicit": false
+      },
+      "Performance": {
+        "version": "4.0.0",
+        "explicit": false
+      }
+    }
+  },
+  "dependencies": {
+    "Splunk": {
+      "version": ">=9.0.0"
+    }
+  },
+  "tasks": [],
+  "inputGroups": [
+    {
+      "name": "galileo_traces",
+      "label": "Galileo Traces",
+      "description": "Collect AI agent traces from Galileo",
+      "inputs": [
+        {
+          "name": "galileo_traces",
+          "title": "Galileo Traces",
+          "description": "Collect AI agent traces from Galileo"
+        }
+      ]
+    },
+    {
+      "name": "galileo_spans",
+      "label": "Galileo Spans",
+      "description": "Collect AI agent spans from Galileo",
+      "inputs": [
+        {
+          "name": "galileo_spans",
+          "title": "Galileo Spans",
+          "description": "Collect AI agent spans from Galileo"
+        }
+      ]
+    },
+    {
+      "name": "galileo_sessions",
+      "label": "Galileo Sessions",
+      "description": "Collect AI agent sessions from Galileo",
+      "inputs": [
+        {
+          "name": "galileo_sessions",
+          "title": "Galileo Sessions",
+          "description": "Collect AI agent sessions from Galileo"
+        }
+      ]
+    },
+    {
+      "name": "galileo_metrics",
+      "label": "Galileo Metrics",
+      "description": "Collect aggregated AI quality metrics from Galileo",
+      "inputs": [
+        {
+          "name": "galileo_metrics",
+          "title": "Galileo Metrics",
+          "description": "Collect aggregated AI quality metrics from Galileo"
+        }
+      ]
+    }
+  ]
+}
