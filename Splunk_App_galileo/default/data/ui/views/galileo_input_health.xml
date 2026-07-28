@@ -1,0 +1,37 @@
+<form version="1.1" theme="light">
+  <label>Galileo Input Health</label>
+  <description>Monitor modular input status events emitted by the Cisco Splunk Add-on for Galileo.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="time">
+      <label>Time Range</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Latest Input Status</title>
+      <table>
+        <search>
+          <query>index=* sourcetype=galileo:internal event_type=galileo_input_status | stats latest(_time) AS last_run latest(status) AS status latest(message) AS message latest(records_collected) AS records BY input_name, galileo_project | sort input_name</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Input Errors</title>
+      <table>
+        <search>
+          <query>index=* sourcetype=galileo:internal event_type=galileo_input_status status=error | table _time input_name galileo_project message error_type | sort - _time</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</form>

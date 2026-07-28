@@ -1,0 +1,7 @@
+<nav search_view="search" color="#0066CC">
+  <view name="galileo_overview" default="true" />
+  <view name="galileo_quality_metrics" />
+  <view name="galileo_agent_traces" />
+  <view name="galileo_input_health" />
+  <view name="search" />
+</nav>

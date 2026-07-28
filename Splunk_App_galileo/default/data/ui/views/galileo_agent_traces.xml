@@ -1,0 +1,42 @@
+<form version="1.1" theme="light">
+  <label>Galileo Agent Traces</label>
+  <description>Inspect recent AI agent traces and failures collected from Galileo.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="time">
+      <label>Time Range</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+    <input type="text" token="agent">
+      <label>Agent Name Filter</label>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Trace Failures Over Time</title>
+      <chart>
+        <search>
+          <query>index=* sourcetype=galileo:trace agent_name=$agent$ | eval failed=if(action="failure",1,0) | timechart sum(failed) AS failures count AS total</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Recent Traces</title>
+      <table>
+        <search>
+          <query>index=* sourcetype=galileo:trace agent_name=$agent$ | table _time galileo_project trace_id agent_name action status_code name | sort - _time | head 100</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</form>

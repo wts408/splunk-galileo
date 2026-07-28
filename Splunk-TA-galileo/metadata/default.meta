@@ -1,0 +1,35 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[inputs]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[props]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[eventtypes]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[tags]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[restmap]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[web]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[collections]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[splunk_ta_galileo_account]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system

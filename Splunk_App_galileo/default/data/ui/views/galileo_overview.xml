@@ -1,0 +1,71 @@
+<form version="1.1" theme="light">
+  <label>Galileo Overview</label>
+  <description>High-level health of AI agent observability data ingested from Cisco Galileo.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="time">
+      <label>Time Range</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+    <input type="dropdown" token="project">
+      <label>Project</label>
+      <choice value="*">All Projects</choice>
+      <fieldForLabel>galileo_project</fieldForLabel>
+      <fieldForValue>galileo_project</fieldForValue>
+      <search>
+        <query>index=* sourcetype=galileo:* | stats count BY galileo_project | sort galileo_project</query>
+        <earliest>-7d</earliest>
+        <latest>now</latest>
+      </search>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Events by Sourcetype</title>
+      <chart>
+        <search>
+          <query>index=* sourcetype=galileo:* galileo_project=$project$ | timechart count BY sourcetype</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Input Health</title>
+      <single>
+        <search>
+          <query>index=* sourcetype=galileo:internal event_type=galileo_input_status status=success | stats latest(_time) AS last_success | eval status=if(isnotnull(last_success), "Healthy", "No recent success") | fields status</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Recent Trace Volume</title>
+      <chart>
+        <search>
+          <query>index=* sourcetype=galileo:trace galileo_project=$project$ | timechart count</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+        <option name="charting.chart">area</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Recent Quality Metrics</title>
+      <table>
+        <search>
+          <query>index=* sourcetype=galileo:metric galileo_project=$project$ | stats latest(metric_value) AS value BY metric_name | sort - value</query>
+          <earliest>$time.earliest$</earliest>
+          <latest>$time.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</form>
